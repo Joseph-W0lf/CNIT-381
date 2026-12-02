@@ -24,3 +24,9 @@ Created a Python checker for our IP Address plan, packaged in Docker, and ran it
 **What I Learned:** There are so many different things that you can do in the networking and computer science world. They all have different ways that they can interact with each other to create this cohesive architecture that function like a well oiled machine. Building programs and packaging them in Docker for GitHub to run are some skills that I'll most likely be using in my future at some point. I'm excited to learn more and see how they interact with other programs that I've yet to learn.
 
 **Challenges:** I mostly have difficulties with GitHub authentication because I try to run both my school and personal account on the same device and SSH between the two. It causes some issues with Windows Credential Manager and my push and pull requests.
+
+## Week 8
+Configured OSPF manually, then ran a playbook to automate it. Wrote my own playbook to back up configs.
+
+**What I Learned:** CML and Ansible are super cool, they are very useful for creating your own networks and trying things out. I look forward to learning more about it in the future.
+
