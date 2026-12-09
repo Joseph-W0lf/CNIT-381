@@ -30,3 +30,7 @@ Configured OSPF manually, then ran a playbook to automate it. Wrote my own playb
 
 **What I Learned:** CML and Ansible are super cool, they are very useful for creating your own networks and trying things out. I look forward to learning more about it in the future.
 
+## Week 9
+Built a CML topology, bootstrapped devices by hand, and then used Ansible to automate
+
+**What I Learned:** Ansible is pretty cool, it's very useful for checking to make sure that your scripts run unchanged and are reliable.
