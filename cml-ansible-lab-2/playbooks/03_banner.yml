@@ -1,0 +1,10 @@
+---
+- name: SET THE MOTD BANNER
+  hosts: cml
+  gather_facts: no
+  tasks:
+    - name: Configure banner
+      cisco.ios.ios_banner:
+        banner: motd
+        text: "Authorized access only - {{ inventory_hostname }}"
+        state: present
