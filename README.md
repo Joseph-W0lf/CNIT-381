@@ -34,3 +34,10 @@ Configured OSPF manually, then ran a playbook to automate it. Wrote my own playb
 Built a CML topology, bootstrapped devices by hand, and then used Ansible to automate
 
 **What I Learned:** Ansible is pretty cool, it's very useful for checking to make sure that your scripts run unchanged and are reliable.
+
+## Week 10
+
+Moved from CML to DEVASC VM and CSR1000v, set up hosts inventory and ansible.cfg, backed up the config, and configured IPv6.
+
+**What I learned:** DEVASC and CSR is more confusing than CML is. Not much else to it.
+
