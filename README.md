@@ -41,3 +41,8 @@ Moved from CML to DEVASC VM and CSR1000v, set up hosts inventory and ansible.cfg
 
 **What I learned:** DEVASC and CSR is more confusing than CML is. Not much else to it.
 
+## Week 11
+
+Enabled RESTCONF on the device, then read and changed its config with Postman and a Python script.
+
+**What I Learned:** RESTCONF is actually quite fun to use with Postman. I really enjoy that you're able to see the result of your commands in the same place that you send them.
