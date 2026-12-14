@@ -1,0 +1,12 @@
+---
+- name: Back up running configs to backups/
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Save running config to the control node
+      ios_config:
+        backup: yes
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}.cfg"
