@@ -1,0 +1,19 @@
+---
+- name: Configure NTP and logging on all devices
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Configure NTP server
+      ios_config:
+        lines:
+          - ntp server 216.239.35.0
+
+    - name: Configure buffered logging
+      ios_config:
+        lines:
+          - logging buffered 16384
+
+    - name: Save configuration
+      ios_config:
+        save_when: modified
