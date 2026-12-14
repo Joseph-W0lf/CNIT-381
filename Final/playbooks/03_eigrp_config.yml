@@ -1,0 +1,38 @@
+---
+- name: Configure loopbacks and EIGRP AS 100 on the routers
+  hosts: routers
+  gather_facts: no
+
+  tasks:
+    - name: Configure Loopback1-3
+      ios_config:
+        parents: interface Loopback{{ item.id }}
+        lines:
+          - description Test network {{ item.id }}
+          - ip address {{ item.ip }} {{ item.mask }}
+      loop: "{{ loopbacks }}"
+
+    - name: Configure EIGRP process
+      ios_config:
+        parents: router eigrp 100
+        lines:
+          - eigrp router-id {{ eigrp_router_id }}
+          - no auto-summary
+
+    - name: Advertise connected networks
+      ios_config:
+        parents: router eigrp 100
+        lines:
+          - network {{ item.net }} {{ item.wildcard }}
+      loop: "{{ eigrp_networks }}"
+
+    - name: Keep loopbacks from forming neighbors
+      ios_config:
+        parents: router eigrp 100
+        lines:
+          - passive-interface Loopback{{ item.id }}
+      loop: "{{ loopbacks }}"
+
+    - name: Save configuration
+      ios_config:
+        save_when: modified
