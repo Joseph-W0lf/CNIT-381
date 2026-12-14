@@ -20,6 +20,13 @@
           - ip address {{ item.ip }} {{ item.mask }}
       loop: "{{ interfaces }}"
 
+    - name: Configure switch port descriptions
+      ios_config:
+        parents: interface {{ item.name }}
+        lines:
+          - description {{ item.description }}
+      loop: "{{ port_descriptions | default([]) }}"
+
     - name: Configure login banner
       ios_banner:
         banner: login

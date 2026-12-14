@@ -4,3 +4,8 @@ interfaces:
     description: Management SVI
     ip: 192.168.100.21
     mask: 255.255.255.0
+port_descriptions:
+  - name: GigabitEthernet1/0/1
+    description: Link to Router1 Gi0/0/0
+  - name: GigabitEthernet1/0/2
+    description: Link to Switch2 Gi1/0/1
