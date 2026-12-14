@@ -4,3 +4,5 @@ interfaces:
     description: Management SVI
     ip: 192.168.100.22
     mask: 255.255.255.0
+trunk_ports:
+  - GigabitEthernet1/0/1
