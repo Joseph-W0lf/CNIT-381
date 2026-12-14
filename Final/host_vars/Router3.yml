@@ -12,3 +12,14 @@ interfaces:
     description: Link to Router1
     ip: 10.0.14.1
     mask: 255.255.255.252
+loopbacks:
+  - { id: 1, ip: 10.3.1.1, mask: 255.255.255.0 }
+  - { id: 2, ip: 10.3.2.1, mask: 255.255.255.0 }
+  - { id: 3, ip: 10.3.3.1, mask: 255.255.255.0 }
+eigrp_router_id: 10.3.1.1
+eigrp_networks:
+  - { net: 10.0.13.0, wildcard: 0.0.0.3 }
+  - { net: 10.0.14.0, wildcard: 0.0.0.3 }
+  - { net: 10.3.1.0, wildcard: 0.0.0.255 }
+  - { net: 10.3.2.0, wildcard: 0.0.0.255 }
+  - { net: 10.3.3.0, wildcard: 0.0.0.255 }
