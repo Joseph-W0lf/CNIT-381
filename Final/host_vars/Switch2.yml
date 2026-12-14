@@ -1,0 +1,11 @@
+---
+interfaces:
+  - name: Vlan1
+    description: Management SVI
+    ip: 192.168.100.22
+    mask: 255.255.255.0
+port_descriptions:
+  - name: GigabitEthernet1/0/1
+    description: Link to Switch1 Gi1/0/2
+  - name: GigabitEthernet1/0/2
+    description: Link to DEVASC VM

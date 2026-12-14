@@ -1,0 +1,14 @@
+---
+interfaces:
+  - name: GigabitEthernet0/0/0
+    description: Management link to Switch1
+    ip: 192.168.100.11
+    mask: 255.255.255.0
+  - name: Serial0/1/0
+    description: Link to Router2
+    ip: 10.0.12.1
+    mask: 255.255.255.252
+  - name: Serial0/1/1
+    description: Link to Router3
+    ip: 10.0.14.2
+    mask: 255.255.255.252

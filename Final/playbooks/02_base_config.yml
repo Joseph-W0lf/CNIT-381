@@ -1,0 +1,40 @@
+---
+- name: Base configuration for all pod devices
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Set hostname
+      ios_config:
+        lines:
+          - hostname {{ inventory_hostname }}
+
+    - name: Reset connection after the hostname change
+      meta: reset_connection
+
+    - name: Configure interface descriptions and IP addresses
+      ios_config:
+        parents: interface {{ item.name }}
+        lines:
+          - description {{ item.description }}
+          - ip address {{ item.ip }} {{ item.mask }}
+      loop: "{{ interfaces }}"
+
+    - name: Configure switch port descriptions
+      ios_config:
+        parents: interface {{ item.name }}
+        lines:
+          - description {{ item.description }}
+      loop: "{{ port_descriptions | default([]) }}"
+
+    - name: Configure login banner
+      ios_banner:
+        banner: login
+        text: |
+          Authorized access only. CNIT 381 lab pod.
+          Disconnect now if you are not authorized.
+        state: present
+
+    - name: Save configuration
+      ios_config:
+        save_when: modified
