@@ -1,6 +1,11 @@
 # My own Stuff
 Stout-CNIT-Cyber-Hub
 
+.anthropic_key
+.vault_pass
+*.retry
+__pycache__/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
