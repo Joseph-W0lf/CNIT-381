@@ -46,3 +46,9 @@ Moved from CML to DEVASC VM and CSR1000v, set up hosts inventory and ansible.cfg
 Enabled RESTCONF on the device, then read and changed its config with Postman and a Python script.
 
 **What I Learned:** RESTCONF is actually quite fun to use with Postman. I really enjoy that you're able to see the result of your commands in the same place that you send them.
+
+
+## Week 12
+Built a Streamlit web app on CML with two pages: An AI agent page (couldn't run without the API key) and a live dashboard showing real interface status' pulled from R1, R2, and SW1, using netmiko.
+
+**What I Learned:** The live statistics provided by the agent is very cool, and I could see it being incredibly useful in a production environment. Especially if you want to see the status of your whole network at a glance. I wish I was able to run the API key as I think that would've been cool, but that's alright.
