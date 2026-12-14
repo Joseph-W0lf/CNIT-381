@@ -1,0 +1,15 @@
+---
+- name: Verify connectivity to all pod devices
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Run a basic show command
+      ios_command:
+        commands:
+          - show version | include uptime
+      register: result
+
+    - name: Report the result
+      debug:
+        msg: "{{ inventory_hostname }} is reachable: {{ result.stdout[0] }}"
