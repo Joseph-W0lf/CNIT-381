@@ -25,7 +25,7 @@ devices:
       - { name: Loopback0, description: "Management loopback", ip: 192.168.100.13/24 }
       - { name: Serial0/1/0, description: "Link to Router2", ip: 10.0.13.2/30 }
       - { name: Serial0/1/1, description: "Link to Router1", ip: 10.0.14.1/30 }
-      - { name: Loopback1, description: "Test network 1", ip: 10.1.1.1/24 }
+      - { name: Loopback1, description: "Test network 1", ip: 10.3.1.1/24 }
       - { name: Loopback2, description: "Test network 2", ip: 10.3.2.1/24 }
       - { name: Loopback3, description: "Test network 3", ip: 10.3.3.1/24 }
 
