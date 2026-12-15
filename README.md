@@ -52,3 +52,29 @@ Enabled RESTCONF on the device, then read and changed its config with Postman an
 Built a Streamlit web app on CML with two pages: An AI agent page (couldn't run without the API key) and a live dashboard showing real interface status' pulled from R1, R2, and SW1, using netmiko.
 
 **What I Learned:** The live statistics provided by the agent is very cool, and I could see it being incredibly useful in a production environment. Especially if you want to see the status of your whole network at a glance. I wish I was able to run the API key as I think that would've been cool, but that's alright.
+
+
+
+## FINAL
+
+**Team:** Me
+
+## How to run
+cd Final
+~/pod-net.sh                      # restores the VM's pod address and routes after a reboot
+ansible-playbook playbooks/01_verify_connectivity.yml -k
+ansible-playbook playbooks/02_base_config.yml -k
+ansible-playbook playbooks/03_eigrp_config.yml -k
+ansible-playbook playbooks/04_vlan_config.yml -k
+ansible-playbook playbooks/05_services_config.yml -k
+ansible-playbook playbooks/06_backup_config.yml -k
+
+## What each piece does
+- 01_verify_connectivity.yml: confirms Ansible can log in to all five devices.
+- 02_base_config.yml: sets hostnames, interface IPs and descriptions, and a login banner.
+- 03_eigrp_config.yml: configures loopbacks and EIGRP AS 100 on the three routers.
+- 04_vlan_config.yml: creates VLANs 10 and 20, the trunks, and Router1's subinterfaces.
+- 05_services_config.yml: sets NTP (216.239.35.0) and buffered logging (16384).
+- 06_backup_config.yml: saves each running config into backups/.
+- restconf/restconf-get.py: reads Switch1's interfaces over RESTCONF using Python requests.
+- config-pipeline/: devices.yml holds the network intent, generate.py validates it and renders configs, the Dockerfile runs it in a container, and .github/workflows/network-ci.yml runs it on every push.
