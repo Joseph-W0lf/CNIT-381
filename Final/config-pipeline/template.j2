@@ -1,0 +1,12 @@
+hostname {{ device.name }}
+!
+{% for i in device.interfaces %}
+interface {{ i.name }}
+ description {{ i.description }}
+{% if i.vlan is defined %}
+ encapsulation dot1Q {{ i.vlan }}
+{% endif %}
+ ip address {{ i.address }} {{ i.netmask }}
+!
+{% endfor %}
+end
