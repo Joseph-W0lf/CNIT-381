@@ -54,27 +54,42 @@ Built a Streamlit web app on CML with two pages: An AI agent page (couldn't run 
 **What I Learned:** The live statistics provided by the agent is very cool, and I could see it being incredibly useful in a production environment. Especially if you want to see the status of your whole network at a glance. I wish I was able to run the API key as I think that would've been cool, but that's alright.
 
 
+# CNIT 381 Final Project: Automating a Real Network
 
-## FINAL
+**Team:** Joseph Wolf - Solo Team
 
-**Team:** Me
+## Description
+This project automates a pod of three Cisco ISR 4331 routers and two Catalyst 3650 switches using Ansible from the DEVASC VM. Six numbered playbooks verify connectivity, apply the base configuration, EIGRP, VLANs and trunks, and NTP and logging, and then back up every device. A Python script reads Switch1's interfaces over RESTCONF, and a Git, Docker, and GitHub Actions pipeline validates the network's intended IP addressing on every push, failing on duplicate or invalid addresses.
+
+## Requirements
+- DEVASC VM with Ansible 2.9, Python 3, and Docker
+- The pod reachable from the VM on 192.168.100.0/24 (`~/pod-net.sh` restores the VM's address and routes after a reboot)
 
 ## How to run
-cd Final
-~/pod-net.sh                      # restores the VM's pod address and routes after a reboot
+From the `Final/` folder, in order (each prompts for the device password):
+
+```
 ansible-playbook playbooks/01_verify_connectivity.yml -k
 ansible-playbook playbooks/02_base_config.yml -k
 ansible-playbook playbooks/03_eigrp_config.yml -k
 ansible-playbook playbooks/04_vlan_config.yml -k
 ansible-playbook playbooks/05_services_config.yml -k
 ansible-playbook playbooks/06_backup_config.yml -k
+```
+
+RESTCONF read: `python3 restconf/restconf-get.py`
+
+Pipeline, locally: `cd config-pipeline && docker build -t config-pipeline . && docker run --rm config-pipeline`
 
 ## What each piece does
-- 01_verify_connectivity.yml: confirms Ansible can log in to all five devices.
-- 02_base_config.yml: sets hostnames, interface IPs and descriptions, and a login banner.
-- 03_eigrp_config.yml: configures loopbacks and EIGRP AS 100 on the three routers.
-- 04_vlan_config.yml: creates VLANs 10 and 20, the trunks, and Router1's subinterfaces.
-- 05_services_config.yml: sets NTP (216.239.35.0) and buffered logging (16384).
-- 06_backup_config.yml: saves each running config into backups/.
-- restconf/restconf-get.py: reads Switch1's interfaces over RESTCONF using Python requests.
-- config-pipeline/: devices.yml holds the network intent, generate.py validates it and renders configs, the Dockerfile runs it in a container, and .github/workflows/network-ci.yml runs it on every push.
+- **01_verify_connectivity.yml:** confirms Ansible can log in to all five devices.
+- **02_base_config.yml:** sets hostnames, interface IPs and descriptions, and a login banner.
+- **03_eigrp_config.yml:** configures three loopbacks per router and EIGRP AS 100.
+- **04_vlan_config.yml:** creates VLANs 10 and 20, configures the trunks, and adds Router1's subinterfaces.
+- **05_services_config.yml:** sets NTP to 216.239.35.0 and buffered logging to 16384.
+- **06_backup_config.yml:** saves each running config into `backups/`.
+- **restconf/restconf-get.py:** reads Switch1's interfaces through RESTCONF.
+- **config-pipeline/:** `devices.yml` holds the network intent, `generate.py` validates it and renders configs, the Dockerfile runs it in a container, and `.github/workflows/network-ci.yml` runs it on every push.
+
+## Documentation
+White paper, network diagram, and testing results are in `documentation/`.
